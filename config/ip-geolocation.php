@@ -6,7 +6,7 @@ return [
     | IPGeolocation Driver Type
     |--------------------------------------------------------------------------
     |
-    | Supported: "ip-api", "maxmind_database", "maxmind_api", "ipstack", "ipquery"
+    | Supported: "ip-api", "maxmind_database", "maxmind_api", "ipstack", "ipquery", "internetdata"
     |
     */
     'driver' => env('IPGEOLOCATION_DRIVER', 'ip-api'),
@@ -94,5 +94,16 @@ return [
     'ipquery' => [
         // Get your API key here: https://ipquery.io
         'key' => env('IPGEOLOCATION_IPQUERY_KEY'),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | InternetData Driver
+    |--------------------------------------------------------------------------
+    */
+    'internetdata' => [
+        // Optional. Without a key lookups answer to the country (https://internetdata.io/terms#no-key),
+        // a key adds city, region, postal code and coordinates: https://app.internetdata.io
+        'key' => env('IPGEOLOCATION_INTERNETDATA_KEY'),
     ],
 ];
