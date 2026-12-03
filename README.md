@@ -10,7 +10,7 @@ IP Geolocation
 [![Total Downloads](https://img.shields.io/packagist/dt/pulkitjalan/ip-geolocation.svg?style=flat-square)](https://packagist.org/packages/pulkitjalan/ip-geolocation)
 
 
-This package provides an easy way to get geolocation information from IP addresses. It supports multiple drivers including IP-API, MaxMind Database, MaxMind API, IPStack, IP2Location, and IPinfo.
+This package provides an easy way to get geolocation information from IP addresses. It supports multiple drivers including IP-API, MaxMind Database, MaxMind API, IPStack, IP2Location, IPinfo, and InternetData.
 
 ## Requirements
 
@@ -151,6 +151,20 @@ $config = [
     'driver' => 'ipinfo',
     'ipinfo' => [
         'token' => 'YOUR IPINFO API TOKEN',
+    ],
+];
+```
+
+#### InternetData
+
+To use InternetData as the driver, set the config as follows. The key is optional:
+
+Example:
+```php
+$config = [
+    'driver' => 'internetdata',
+    'internetdata' => [
+        'key' => 'YOUR INTERNETDATA API KEY', // (optional) adds city, region, postal code and coordinates
     ],
 ];
 ```
@@ -325,6 +339,10 @@ IP2Location provides IP geolocation databases and web services. They offer vario
 ### IPinfo
 
 IPinfo is a comprehensive IP address data provider offering accurate geolocation, ASN, company, and other IP-related information. They provide both API and database download options. You can sign up for a free API key or explore their paid plans on their [website](https://ipinfo.io/).
+
+### InternetData
+
+InternetData is an IP data API that also returns the ASN and network behind an address. Lookups work without a key and answer to the country and timezone, see the [terms](https://internetdata.io/terms#no-key). With an API key from the [console](https://app.internetdata.io) the answer also carries city, region, postal code and coordinates. More on the [website](https://internetdata.io/) and in the [docs](https://docs.internetdata.io/).
 
 ## License
 

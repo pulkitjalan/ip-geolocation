@@ -11,6 +11,7 @@ use PulkitJalan\IPGeolocation\Drivers\IPQueryDriver;
 use PulkitJalan\IPGeolocation\Drivers\IPStackDriver;
 use PulkitJalan\IPGeolocation\Drivers\MaxmindApiDriver;
 use PulkitJalan\IPGeolocation\Drivers\IP2LocationDriver;
+use PulkitJalan\IPGeolocation\Drivers\InternetDataDriver;
 use PulkitJalan\IPGeolocation\Drivers\MaxmindDatabaseDriver;
 use PulkitJalan\IPGeolocation\Exceptions\InvalidDriverException;
 use PulkitJalan\IPGeolocation\Drivers\AbstractIPGeolocationDriver;
@@ -103,5 +104,13 @@ class IPGeolocationManager
     protected function createIpqueryDriver(array $data): IPQueryDriver
     {
         return new IPQueryDriver($data, $this->guzzle);
+    }
+
+    /**
+     * Get the InternetData driver.
+     */
+    protected function createInternetdataDriver(array $data): InternetDataDriver
+    {
+        return new InternetDataDriver($data, $this->guzzle);
     }
 }
